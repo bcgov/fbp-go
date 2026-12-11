@@ -50,21 +50,26 @@ abstract class Group {
         child: Row(
           children: [
             Expanded(
-              flex: 3,
+              flex: 7,
               child: Text(
                 label,
-                style: const TextStyle(fontSize: 15, color: Color(0xFF304459)),
+                style: const TextStyle(
+                  fontSize: 14,
+                  height: 1.25,
+                  color: Color(0xFF304459),
+                ),
               ),
             ),
             const SizedBox(width: 8),
             Flexible(
-              flex: 2,
+              flex: 3,
               fit: FlexFit.tight,
               child: Text(
                 '$value$uom',
                 textAlign: TextAlign.end,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 14,
+                  height: 1.25,
                   color: color,
                   fontWeight: FontWeight.w600,
                   fontFeatures: const [FontFeature.tabularFigures()],
