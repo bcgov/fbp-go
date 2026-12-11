@@ -22,13 +22,15 @@ class DisclosureHeader extends StatelessWidget {
     required this.title,
     required this.expanded,
     required this.onPressed,
-    this.accent,
+    required this.backgroundColor,
+    required this.foregroundColor,
     super.key,
   });
   final String title;
   final bool expanded;
   final VoidCallback onPressed;
-  final Color? accent;
+  final Color backgroundColor;
+  final Color foregroundColor;
 
   @override
   Widget build(BuildContext context) {
@@ -36,24 +38,14 @@ class DisclosureHeader extends StatelessWidget {
       expanded: expanded,
       child: TextButton(
         style: TextButton.styleFrom(
-          foregroundColor: const Color(0xFF19364F),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          foregroundColor: foregroundColor,
+          backgroundColor: backgroundColor,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
           shape: const RoundedRectangleBorder(),
         ),
         onPressed: onPressed,
         child: Row(
           children: [
-            if (accent != null) ...[
-              Container(
-                width: 4,
-                height: 24,
-                decoration: BoxDecoration(
-                  color: accent,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
-              const SizedBox(width: 14),
-            ],
             Expanded(
               child: Text(
                 title,

@@ -43,7 +43,7 @@ abstract class Group {
   Widget _buildRow(String value, String uom, String label, Color? color) {
     return MergeSemantics(
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         decoration: const BoxDecoration(
           border: Border(top: BorderSide(color: Color(0xFFE2E8ED))),
         ),
@@ -337,12 +337,17 @@ class ResultsState extends State<ResultsStateWidget> {
         for (final group in _groups)
           Card(
             clipBehavior: Clip.antiAlias,
-            margin: const EdgeInsets.only(bottom: 12),
+            margin: const EdgeInsets.only(bottom: 6),
+            shape: RoundedRectangleBorder(
+              side: BorderSide(color: widget.intensityClassColour),
+              borderRadius: BorderRadius.circular(8),
+            ),
             child: Column(
               children: [
                 DisclosureHeader(
                   title: group.heading,
-                  accent: widget.intensityClassColour,
+                  backgroundColor: widget.intensityClassColour,
+                  foregroundColor: widget.intensityClassTextColor,
                   expanded: group.isExpanded,
                   onPressed: () =>
                       setState(() => group.isExpanded = !group.isExpanded),
